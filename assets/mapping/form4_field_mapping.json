@@ -1,0 +1,561 @@
+{
+  "Copy to 1": {
+    "name": "Copy to 1",
+    "type": "text",
+    "coordinates": {
+      "x": 349.382,
+      "y": 416.338,
+      "width": 220.03199999999998,
+      "height": 14.996999999999957,
+      "x1": 569.414,
+      "y1": 431.335
+    },
+    "page": 0
+  },
+  "Membership Number": {
+    "name": "Membership Number",
+    "type": "text",
+    "coordinates": {
+      "x": 436.002,
+      "y": 720.627,
+      "width": 111.86999999999995,
+      "height": 10.06000000000006,
+      "x1": 547.872,
+      "y1": 730.687
+    },
+    "page": 3
+  },
+  "Last": {
+    "name": "Last",
+    "type": "text",
+    "coordinates": {
+      "x": 57.3967,
+      "y": 689.429,
+      "width": 85.68029999999999,
+      "height": 10.06000000000006,
+      "x1": 143.077,
+      "y1": 699.489
+    },
+    "page": 3
+  },
+  "First": {
+    "name": "First",
+    "type": "text",
+    "coordinates": {
+      "x": 145.5,
+      "y": 688.756,
+      "width": 77.976,
+      "height": 11.215000000000032,
+      "x1": 223.476,
+      "y1": 699.971
+    },
+    "page": 3
+  },
+  "MI": {
+    "name": "MI",
+    "type": "text",
+    "coordinates": {
+      "x": 228.901,
+      "y": 688.932,
+      "width": 70.65899999999999,
+      "height": 10.446000000000026,
+      "x1": 299.56,
+      "y1": 699.378
+    },
+    "page": 3
+  },
+  "For Priests and Military Only": {
+    "name": "For Priests and Military Only",
+    "type": "text",
+    "coordinates": {
+      "x": 303.83,
+      "y": 689.109,
+      "width": 76.05000000000001,
+      "height": 9.674999999999955,
+      "x1": 379.88,
+      "y1": 698.784
+    },
+    "page": 3
+  },
+  "Street": {
+    "name": "Street",
+    "type": "text",
+    "coordinates": {
+      "x": 54.9888,
+      "y": 669.498,
+      "width": 85.68020000000001,
+      "height": 10.059999999999945,
+      "x1": 140.669,
+      "y1": 679.558
+    },
+    "page": 3
+  },
+  "City": {
+    "name": "City",
+    "type": "text",
+    "coordinates": {
+      "x": 144.168,
+      "y": 668.905,
+      "width": 80.28799999999998,
+      "height": 10.06000000000006,
+      "x1": 224.456,
+      "y1": 678.965
+    },
+    "page": 3
+  },
+  "State": {
+    "name": "State",
+    "type": "text",
+    "coordinates": {
+      "x": 227.184,
+      "y": 667.54,
+      "width": 67.578,
+      "height": 10.831000000000017,
+      "x1": 294.762,
+      "y1": 678.371
+    },
+    "page": 3
+  },
+  "Zip": {
+    "name": "Zip",
+    "type": "text",
+    "coordinates": {
+      "x": 300.572,
+      "y": 666.561,
+      "width": 77.59199999999998,
+      "height": 11.216000000000008,
+      "x1": 378.164,
+      "y1": 677.777
+    },
+    "page": 3
+  },
+  "Home Phone": {
+    "name": "Home Phone",
+    "type": "text",
+    "coordinates": {
+      "x": 56.0001,
+      "y": 649.614,
+      "width": 85.6799,
+      "height": 10.059999999999945,
+      "x1": 141.68,
+      "y1": 659.674
+    },
+    "page": 3
+  },
+  "Date of Birth  mm/dd/yyyy": {
+    "name": "Date of Birth  mm/dd/yyyy",
+    "type": "text",
+    "coordinates": {
+      "x": 150.571,
+      "y": 647.865,
+      "width": 69.119,
+      "height": 10.059999999999945,
+      "x1": 219.69,
+      "y1": 657.925
+    },
+    "page": 3
+  },
+  "Status": {
+    "name": "Status",
+    "type": "dropdown",
+    "coordinates": {
+      "x": 225.699,
+      "y": 649.136,
+      "width": 44.269000000000005,
+      "height": 8.061000000000035,
+      "x1": 269.968,
+      "y1": 657.197
+    },
+    "page": 3
+  },
+  "firstdd": {
+    "name": "firstdd",
+    "type": "text",
+    "coordinates": {
+      "x": 273.087,
+      "y": 646.898,
+      "width": 59.061000000000035,
+      "height": 10.932000000000016,
+      "x1": 332.148,
+      "y1": 657.83
+    },
+    "page": 3
+  },
+  "1council": {
+    "name": "1council",
+    "type": "text",
+    "coordinates": {
+      "x": 336.214,
+      "y": 647.043,
+      "width": 44.22500000000002,
+      "height": 10.059999999999945,
+      "x1": 380.439,
+      "y1": 657.103
+    },
+    "page": 3
+  },
+  "Citizen of what Country": {
+    "name": "Citizen of what Country",
+    "type": "text",
+    "coordinates": {
+      "x": 57.188,
+      "y": 628.014,
+      "width": 116.10699999999999,
+      "height": 10.444999999999936,
+      "x1": 173.295,
+      "y1": 638.459
+    },
+    "page": 3
+  },
+  "B-D": {
+    "name": "B-D",
+    "type": "dropdown",
+    "coordinates": {
+      "x": 185.643,
+      "y": 626.412,
+      "width": 83.94000000000003,
+      "height": 11.91199999999992,
+      "x1": 269.583,
+      "y1": 638.324
+    },
+    "page": 3
+  },
+  "Check Box2": {
+    "name": "Check Box2",
+    "type": "checkbox",
+    "coordinates": {
+      "x": 343.171,
+      "y": 626.487,
+      "width": 18.38499999999999,
+      "height": 11.451999999999998,
+      "x1": 361.556,
+      "y1": 637.939
+    },
+    "page": 3
+  },
+  "Check Box3": {
+    "name": "Check Box3",
+    "type": "checkbox",
+    "coordinates": {
+      "x": 365.51,
+      "y": 626.487,
+      "width": 16.074000000000012,
+      "height": 11.451999999999998,
+      "x1": 381.584,
+      "y1": 637.939
+    },
+    "page": 3
+  },
+  "Parish": {
+    "name": "Parish",
+    "type": "text",
+    "coordinates": {
+      "x": 54.9093,
+      "y": 555.573,
+      "width": 143.8377,
+      "height": 10.06000000000006,
+      "x1": 198.747,
+      "y1": 565.633
+    },
+    "page": 3
+  },
+  "Asbly Num": {
+    "name": "Asbly Num",
+    "type": "text",
+    "coordinates": {
+      "x": 253.472,
+      "y": 564.608,
+      "width": 62.571,
+      "height": 13.141000000000076,
+      "x1": 316.043,
+      "y1": 577.749
+    },
+    "page": 3
+  },
+  "Location": {
+    "name": "Location",
+    "type": "text",
+    "coordinates": {
+      "x": 320.359,
+      "y": 565.507,
+      "width": 166.562,
+      "height": 11.986000000000104,
+      "x1": 486.921,
+      "y1": 577.493
+    },
+    "page": 3
+  },
+  "State2": {
+    "name": "State2",
+    "type": "text",
+    "coordinates": {
+      "x": 491.752,
+      "y": 565.122,
+      "width": 64.11100000000005,
+      "height": 11.600999999999999,
+      "x1": 555.863,
+      "y1": 576.723
+    },
+    "page": 3
+  },
+  "Council2": {
+    "name": "Council2",
+    "type": "text",
+    "coordinates": {
+      "x": 283.208,
+      "y": 517.925,
+      "width": 95.30899999999997,
+      "height": 13.141000000000076,
+      "x1": 378.517,
+      "y1": 531.066
+    },
+    "page": 3
+  },
+  "Location4": {
+    "name": "Location4",
+    "type": "text",
+    "coordinates": {
+      "x": 391.612,
+      "y": 518.519,
+      "width": 163.48099999999994,
+      "height": 13.140999999999963,
+      "x1": 555.093,
+      "y1": 531.66
+    },
+    "page": 3
+  },
+  "Datec": {
+    "name": "Datec",
+    "type": "text",
+    "coordinates": {
+      "x": 281.106,
+      "y": 496.533,
+      "width": 62.56999999999999,
+      "height": 13.140999999999963,
+      "x1": 343.676,
+      "y1": 509.674
+    },
+    "page": 3
+  },
+  "SFN": {
+    "name": "SFN",
+    "type": "text",
+    "coordinates": {
+      "x": 391.713,
+      "y": 497.866,
+      "width": 163.48099999999994,
+      "height": 13.14100000000002,
+      "x1": 555.194,
+      "y1": 511.007
+    },
+    "page": 3
+  },
+  "SOA": {
+    "name": "SOA",
+    "type": "text",
+    "coordinates": {
+      "x": 54.4047,
+      "y": 522.739,
+      "width": 96.76930000000002,
+      "height": 13.140999999999963,
+      "x1": 151.174,
+      "y1": 535.88
+    },
+    "page": 3
+  },
+  "PMBDATE": {
+    "name": "PMBDATE",
+    "type": "text",
+    "coordinates": {
+      "x": 152.467,
+      "y": 523.176,
+      "width": 47.25399999999999,
+      "height": 13.140999999999963,
+      "x1": 199.721,
+      "y1": 536.317
+    },
+    "page": 3
+  },
+  "SOP": {
+    "name": "SOP",
+    "type": "text",
+    "coordinates": {
+      "x": 55.132,
+      "y": 507.612,
+      "width": 104.36500000000001,
+      "height": 9.41799999999995,
+      "x1": 159.497,
+      "y1": 517.03
+    },
+    "page": 3
+  },
+  "Asblysop": {
+    "name": "Asblysop",
+    "type": "text",
+    "coordinates": {
+      "x": 160.559,
+      "y": 506.877,
+      "width": 40.599999999999994,
+      "height": 10.444000000000017,
+      "x1": 201.159,
+      "y1": 517.321
+    },
+    "page": 3
+  },
+  "Proposer Mbr Number": {
+    "name": "Proposer Mbr Number",
+    "type": "text",
+    "coordinates": {
+      "x": 52.8704,
+      "y": 491.558,
+      "width": 147.57160000000002,
+      "height": 9.572000000000003,
+      "x1": 200.442,
+      "y1": 501.13
+    },
+    "page": 3
+  },
+  "SOFN": {
+    "name": "SOFN",
+    "type": "text",
+    "coordinates": {
+      "x": 89.4592,
+      "y": 461.503,
+      "width": 163.4808,
+      "height": 13.14100000000002,
+      "x1": 252.94,
+      "y1": 474.644
+    },
+    "page": 3
+  },
+  "SOFNDATE": {
+    "name": "SOFNDATE",
+    "type": "text",
+    "coordinates": {
+      "x": 254.087,
+      "y": 461.024,
+      "width": 50.56299999999999,
+      "height": 12.704999999999984,
+      "x1": 304.65,
+      "y1": 473.729
+    },
+    "page": 3
+  },
+  "SFC": {
+    "name": "SFC",
+    "type": "text",
+    "coordinates": {
+      "x": 97.6047,
+      "y": 441.139,
+      "width": 154.2373,
+      "height": 13.140999999999963,
+      "x1": 251.842,
+      "y1": 454.28
+    },
+    "page": 3
+  },
+  "SFCDATE": {
+    "name": "SFCDATE",
+    "type": "text",
+    "coordinates": {
+      "x": 253.642,
+      "y": 440.703,
+      "width": 50.94900000000001,
+      "height": 12.705000000000041,
+      "x1": 304.591,
+      "y1": 453.408
+    },
+    "page": 3
+  },
+  "Type your name as FN": {
+    "name": "Type your name as FN",
+    "type": "text",
+    "coordinates": {
+      "x": 182.852,
+      "y": 110.681,
+      "width": 142.09900000000002,
+      "height": 13.141000000000005,
+      "x1": 324.951,
+      "y1": 123.822
+    },
+    "page": 3
+  },
+  "Assemby Name": {
+    "name": "Assemby Name",
+    "type": "text",
+    "coordinates": {
+      "x": 93.2926,
+      "y": 97.9447,
+      "width": 73.15440000000001,
+      "height": 13.141300000000001,
+      "x1": 166.447,
+      "y1": 111.086
+    },
+    "page": 3
+  },
+  "Check Box1": {
+    "name": "Check Box1",
+    "type": "checkbox",
+    "coordinates": {
+      "x": 349.271,
+      "y": 48.3118,
+      "width": 27.908999999999992,
+      "height": 20.8042,
+      "x1": 377.18,
+      "y1": 69.116
+    },
+    "page": 3
+  },
+  "Copy to 2": {
+    "name": "Copy to 2",
+    "type": "text",
+    "coordinates": {
+      "x": 349.382,
+      "y": 416.338,
+      "width": 220.03199999999998,
+      "height": 14.996999999999957,
+      "x1": 569.414,
+      "y1": 431.335
+    },
+    "page": 1
+  },
+  "Type your membership number": {
+    "name": "Type your membership number",
+    "type": "text",
+    "coordinates": {
+      "x": 395.98,
+      "y": 110.431,
+      "width": 149.99900000000002,
+      "height": 16.450000000000003,
+      "x1": 545.979,
+      "y1": 126.881
+    },
+    "page": 3
+  },
+  "Copy to 3": {
+    "name": "Copy to 3",
+    "type": "text",
+    "coordinates": {
+      "x": 349.382,
+      "y": 416.338,
+      "width": 220.03199999999998,
+      "height": 14.996999999999957,
+      "x1": 569.414,
+      "y1": 431.335
+    },
+    "page": 2
+  },
+  "Copy to 4": {
+    "name": "Copy to 4",
+    "type": "text",
+    "coordinates": {
+      "x": 349.382,
+      "y": 416.338,
+      "width": 220.03199999999998,
+      "height": 14.996999999999957,
+      "x1": 569.414,
+      "y1": 431.335
+    },
+    "page": 3
+  }
+}
