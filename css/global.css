@@ -78,6 +78,37 @@ body {
 	color: var(--muted);
 }
 
+.sectionHint {
+	margin: 0 0 10px;
+	font-size: 13px;
+}
+
+.fieldCheckbox {
+	flex-direction: row;
+	align-items: flex-start;
+	gap: 10px;
+	margin-bottom: 12px;
+}
+
+.inputCheckbox {
+	width: auto;
+	min-width: 18px;
+	height: 18px;
+	margin-top: 2px;
+	accent-color: var(--focus);
+	cursor: pointer;
+}
+
+.labelInline {
+	color: var(--text);
+	font-size: 14px;
+	line-height: 1.35;
+}
+
+.previousFourthBlock {
+	margin-top: 8px;
+}
+
 .card {
 	background: color-mix(in srgb, var(--card) 92%, black);
 	border: 1px solid var(--border);

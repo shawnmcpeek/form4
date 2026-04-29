@@ -50,6 +50,8 @@ function collectFormData(formEl) {
 	const fd = new FormData(formEl);
 	const obj = {};
 	for (const [k, v] of fd.entries()) obj[k] = String(v ?? '').trim();
+	const hadPrev = formEl.querySelector('#hadPreviousFourthDegree');
+	if (hadPrev) obj.hadPreviousFourthDegree = hadPrev.checked ? 'yes' : '';
 	return obj;
 }
 
@@ -68,8 +70,29 @@ function downloadBytes(bytes, filename) {
 function buildFilename(data) {
 	const last = (data.lastName || 'Unknown').replace(/[^a-zA-Z0-9]/g, '');
 	const first = (data.firstName || '').replace(/[^a-zA-Z0-9]/g, '');
-	const date = (data.exemplificationDate || '').replaceAll('-', '');
+	const date = (data.firstDegreeDate || '').replaceAll('-', '');
 	return `form4-${last}${first || ''}-${date || 'nodate'}.pdf`;
+}
+
+function initPreviousFourthToggle() {
+	const cb = document.querySelector('#hadPreviousFourthDegree');
+	const block = document.querySelector('#previousFourthBlock');
+	if (!cb || !block) return;
+
+	function sync() {
+		const on = cb.checked;
+		block.hidden = !on;
+		if (!on) {
+			block.querySelectorAll('input, select, textarea').forEach((el) => {
+				if (el.id === 'hadPreviousFourthDegree') return;
+				if (el.type === 'checkbox') el.checked = false;
+				else el.value = '';
+			});
+		}
+	}
+
+	cb.addEventListener('change', sync);
+	sync();
 }
 
 const form = $('form4Form');
@@ -77,6 +100,7 @@ const link = $('downloadLink');
 let cleanupUrl = null;
 
 initThemeToggle();
+initPreviousFourthToggle();
 
 form.addEventListener('submit', async (e) => {
 	e.preventDefault();

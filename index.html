@@ -37,7 +37,7 @@
 							<input class="input" name="lastName" autocomplete="family-name" required />
 						</label>
 						<label class="field">
-							<span class="label">Suffix</span>
+							<span class="label">Title (e.g. Dr.)</span>
 							<input class="input" name="suffix" />
 						</label>
 					</div>
@@ -112,7 +112,7 @@
 							<input class="input" name="councilNumber" required />
 						</label>
 						<label class="field field-span-2">
-							<span class="label">Council location</span>
+							<span class="label">Council city</span>
 							<input class="input" name="councilLocation" />
 						</label>
 						<label class="field">
@@ -126,13 +126,58 @@
 							<input class="input" name="assemblyLocation" />
 						</label>
 						<label class="field">
-							<span class="label">Assembly state (State2)</span>
+							<span class="label">Assembly state</span>
 							<input class="input" name="assemblyState" />
 						</label>
 						<label class="field">
 							<span class="label">Parish</span>
 							<input class="input" name="parish" />
 						</label>
+					</div>
+				</section>
+
+				<section class="section">
+					<h2 class="sectionTitle">Previous 4th degree</h2>
+					<label class="field fieldCheckbox">
+						<input
+							class="inputCheckbox"
+							type="checkbox"
+							name="hadPreviousFourthDegree"
+							id="hadPreviousFourthDegree"
+							value="yes"
+						/>
+						<span class="label labelInline">Have you previously been a 4th degree Knight of Columbus?</span>
+					</label>
+					<div id="previousFourthBlock" class="previousFourthBlock" hidden>
+						<p class="muted sectionHint">Fill in only if you checked the box above.</p>
+						<div class="grid grid-4">
+							<label class="field">
+								<span class="label">Date of initiation (previous)</span>
+								<input class="input" type="date" name="previousInitiationDate" />
+							</label>
+							<label class="field">
+								<span class="label">Termination date (previous)</span>
+								<input class="input" type="date" name="previousTerminationDate" />
+							</label>
+							<label class="field field-span-2">
+								<span class="label">Reason for termination</span>
+								<input class="input" name="previousTerminationReason" />
+							</label>
+						</div>
+						<div class="grid grid-4">
+							<label class="field">
+								<span class="label">Previous assembly number</span>
+								<input class="input" name="previousAssemblyNumber" />
+							</label>
+							<label class="field field-span-2">
+								<span class="label">City of previous assembly</span>
+								<input class="input" name="previousAssemblyCity" />
+							</label>
+							<label class="field">
+								<span class="label">State / province of previous assembly</span>
+								<input class="input" name="previousAssemblyState" />
+							</label>
+						</div>
 					</div>
 				</section>
 
@@ -166,16 +211,12 @@
 					<h2 class="sectionTitle">Officer / Admin fields</h2>
 					<div class="grid grid-4">
 						<label class="field field-span-2">
-							<span class="label">Financial Secretary name (FS)</span>
+							<span class="label">Financial Secretary signature</span>
 							<input class="input" name="financialSecretary" />
 						</label>
 						<label class="field">
-							<span class="label">Financial Secretary approval date</span>
+							<span class="label">Financial Secretary signing date</span>
 							<input class="input" type="date" name="financialSecretaryApprovalDate" />
-						</label>
-						<label class="field">
-							<span class="label">District Master (MfD)</span>
-							<input class="input" name="districtMaster" />
 						</label>
 					</div>
 
@@ -185,12 +226,8 @@
 							<input class="input" name="faithfulNavigator" />
 						</label>
 						<label class="field">
-							<span class="label">Faithful Navigator date </span>
+							<span class="label">Faithful Navigator date</span>
 							<input class="input" type="date" name="faithfulNavigatorSignatureDate" />
-						</label>
-						<label class="field">
-							<span class="label">FN membership number</span>
-							<input class="input" name="faithfulNavigatorMembershipNumber" />
 						</label>
 					</div>
 
@@ -203,24 +240,16 @@
 							<span class="label">Faithful Comptroller date</span>
 							<input class="input" type="date" name="faithfulComptrollerSignatureDate" />
 						</label>
-						<label class="field">
-							<span class="label">Type your name as FN</span>
-							<input class="input" name="typedNameAsFN" />
-						</label>
 					</div>
 
 					<div class="grid grid-4">
 						<label class="field field-span-2">
-							<span class="label">Proposer signature</span>
+							<span class="label">Proposer signature / name</span>
 							<input class="input" name="proposerSignature" />
 						</label>
 						<label class="field">
-							<span class="label">Proposer member number</span>
+							<span class="label">Proposer membership number</span>
 							<input class="input" name="proposerMemberNumber" />
-						</label>
-						<label class="field">
-							<span class="label">Proposer assembly number</span>
-							<input class="input" name="proposerAssemblyNumber" />
 						</label>
 					</div>
 

@@ -24,10 +24,62 @@ There is **no backend**. Nothing is uploaded anywhere.
 
 Do **not** open `index.html` by double-clicking (that uses `file://` and breaks PDF loading).
 
-From this folder:
+From this folder, start a local web server.
+
+- **Easiest (VS Code / Cursor)**: use the **Live Server** extension and click **Go Live** (works on all OSes).
+
+Or use one of these copy/paste commands.
+
+### Linux
 
 ```bash
 python3 -m http.server 5173
+```
+
+Then open:
+
+- `http://localhost:5173/`
+
+### macOS
+
+```bash
+python3 -m http.server 5173
+```
+
+Then open:
+
+- `http://localhost:5173/`
+
+### Windows (PowerShell)
+
+If you have Python installed:
+
+```powershell
+py -m http.server 5173
+```
+
+Then open:
+
+- `http://localhost:5173/`
+
+### Windows (no Python) — Node.js option
+
+If you already have Node.js installed:
+
+```powershell
+npx --yes http-server -p 5173
+```
+
+Then open:
+
+- `http://localhost:5173/`
+
+### Alternate (any OS) — PHP option
+
+If you have PHP installed:
+
+```bash
+php -S localhost:5173
 ```
 
 Then open:
@@ -67,4 +119,44 @@ If you change the location of the PDF, update:
 
 - The generated PDF filename is created in `js/app.js` (`buildFilename()`).
 - This project currently loads `pdf-lib` from a CDN in `index.html`. If a host blocks external scripts, you can vendor `pdf-lib` locally and update the script tag.
+
+## Discover PDF field names (preview PDF)
+
+When you swap in a new fillable PDF, you need the **exact AcroForm field names** that `pdf-lib` uses (usually the `/T` partial name, e.g. `Text-TI-eR-G9G8`).
+
+1. Install Python dependency once:
+   - **Linux / macOS**: `pip3 install --user pypdf`
+   - **Windows (PowerShell)**: `py -m pip install --user pypdf`
+2. Run (defaults: read `assets/templates/form4.pdf`, write preview + JSON):
+
+```bash
+python3 scripts/fill_pdf_field_names.py
+```
+
+Windows (PowerShell):
+
+```powershell
+py scripts/fill_pdf_field_names.py
+```
+
+Or point at any template:
+
+```bash
+python3 scripts/fill_pdf_field_names.py path/to/template.pdf path/to/out-preview.pdf path/to/out-manifest.json
+```
+
+Windows (PowerShell):
+
+```powershell
+py scripts/fill_pdf_field_names.py path\\to\\template.pdf path\\to\\out-preview.pdf path\\to\\out-manifest.json
+```
+
+Outputs:
+
+- A PDF where **each text field contains its own name** (what you put in `FIELD_MAP` in `js/pdf/fieldMap.js`).
+- A JSON list of `partialName` values for quick reference.
+
+Checkboxes are **checked** in the preview so you can see which widget is which; use the same partial name in code (`form.getCheckBox('CheckBox-…')`).
+
+After you confirm which PDF box is which, keep `assets/mapping/form4_semantic_map.json` and `js/pdf/fieldMap.js` in agreement (the site reads `FIELD_MAP` from the JS file). For layout order, see `assets/mapping/form4_fields_geometry.json` (exported by `scripts/export_field_geometry.py`). The legacy Knights template (before the 4 10/20 fillable) is saved as `assets/templates/form4-legacy.pdf` if you copied it during upgrade.
 
