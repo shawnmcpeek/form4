@@ -4,12 +4,37 @@ This is a **plain HTML/CSS/JS** website that collects Form 4 data and generates 
 
 There is **no backend**. Nothing is uploaded anywhere.
 
+## Hosting: GitHub Pages
+
+**This project is meant to be deployed on GitHub Pages** (static site from this repo).
+
+1. Push the repository to GitHub.
+2. Open the repo on GitHub → **Settings** → **Pages**.
+3. Under **Build and deployment**, choose **Deploy from a branch** (commonly **`main`**) and use the **root** (`/`) so `index.html` is the site entry (not `/docs` unless you moved the site there on purpose).
+4. After GitHub finishes publishing, use the site URL GitHub shows (typically `https://<user>.github.io/<repo>/`) for normal links, **Embed** snippets, and `https://` iframes.
+
+Custom domains follow the normal GitHub Pages DNS/docs flow.
+
+### Iframe embeds: is GitHub Pages the one blocking?
+
+**For this repo’s live Pages URL** ([`https://shawnmcpeek.github.io/form4/`](https://shawnmcpeek.github.io/form4/)), `curl -I` shows **no** `X-Frame-Options` and **no** `Content-Security-Policy` header (so nothing like `frame-ancestors 'none'` coming from that response). In practice that means **your GitHub Pages deployment is not the usual “my site forbids being framed” culprit**—if an iframe is blank or blocked, look first at the **parent website’s** rules (`frame-src`, CSP, etc.).
+
+Re-check after any hosting/DNS/proxy change (use your own `https://<user>.github.io/<repo>/` if different):
+
+```bash
+curl -sI "https://shawnmcpeek.github.io/form4/" | grep -iE 'x-frame-options|content-security-policy|frame-ancestors' || echo "No common frame-blocking headers in this response."
+```
+
+You still **cannot** set arbitrary response headers from this static repo alone on vanilla GitHub Pages; if you ever *need* an explicit `frame-ancestors` allowlist, that requires a host/proxy layer that can inject headers.
+
 ## What it does
 
 - Shows a simple form UI
 - Loads the fillable PDF template at `assets/templates/form4.pdf`
-- Writes your inputs into the PDF’s form fields (and a few coordinate-based fields)
+- Writes your inputs into the PDF’s form fields (and optional coordinate-drawn text if configured)
 - Produces a **downloadable PDF** (filled + flattened)
+- Optional **bulk CSV** import: one row per candidate → ZIP of PDFs (in the browser)
+- **Embed**: copy an `<iframe>` snippet from the page, or load the app with **`?embed=1`** for a denser layout inside the frame
 
 ## How it works (simple)
 
@@ -19,6 +44,26 @@ There is **no backend**. Nothing is uploaded anywhere.
   - The mapping of input names → PDF field names (`FIELD_MAP`)
   - The coordinates for fields that must be drawn on the page (`COORDINATE_FIELDS`)
 - `js/pdf/fillForm4.js` loads the template, fills fields, draws coordinate text, then flattens the form.
+
+## Bulk CSV (ZIP of PDFs)
+
+1. Open the site over `http://localhost` (not `file://`).
+2. In **Bulk (CSV)**, click **Download sample CSV** — headers match the HTML form field names (`firstName`, `lastName`, …).
+3. Fill one row per person, choose the file, then **Generate ZIP of PDFs**.
+
+Rows missing required values are skipped (see `validateBulkRequiredRow` in `js/bulk/csvRowToFormData.js`).
+
+If your friend’s spreadsheet uses different column titles, add mappings in `js/bulk/csvRowToFormData.js` → `CSV_COLUMN_ALIASES` (external header string → internal key).
+
+The page loads [JSZip](https://stuk.github.io/jszip/) from a CDN (same idea as `pdf-lib`).
+
+## Embed on another site
+
+1. Deploy the site on **GitHub Pages** so you have a stable **HTTPS** URL (see **Hosting: GitHub Pages** above).
+2. On the **normal** (non-embed) page, open **Embed on your site** and click **Copy embed code**.
+3. Paste the `<iframe>…</iframe>` into the other site’s HTML (if their security headers allow iframes).
+
+The snippet points at the same URL with **`?embed=1`**, which turns on a **tighter layout** (less padding, simpler background; bulk CSV stays available). Hosts can change the iframe **`height`** (for example `1200`–`1400`) so users do not have to scroll excessively inside the frame. The **Embed on your site** section on the full page lists practical host tips (HTTPS, width, height, framing blocks).
 
 ## Run it locally (correct way)
 

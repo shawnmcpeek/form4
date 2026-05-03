@@ -5,6 +5,13 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<title>Form 4 PDF Generator</title>
 		<link rel="stylesheet" href="./css/global.css" />
+		<script>
+			(function () {
+				var p = new URLSearchParams(location.search);
+				if (p.get('embed') === '1' || p.get('embed') === 'true')
+					document.documentElement.dataset.embed = '1';
+			})();
+		</script>
 	</head>
 	<body>
 		<header class="container header">
@@ -12,8 +19,11 @@
 				<div>
 					<h1 class="title">Form 4 PDF Generator</h1>
 					<p class="subtitle">Fill out the form and download a completed Form 4 PDF.</p>
+					<p class="embedBanner muted" id="embedBanner" hidden>
+						<a id="embedOpenFull" class="embedBannerLink" href="#">Open full layout (new tab)</a>
+					</p>
 				</div>
-				<button id="themeToggle" class="btn btn-secondary" type="button" aria-label="Toggle theme">
+				<button id="themeToggle" class="btn btn-secondary themeToggle" type="button" aria-label="Toggle theme">
 					Theme
 				</button>
 			</div>
@@ -273,13 +283,71 @@
 					<p id="status" class="status" aria-live="polite"></p>
 				</div>
 			</form>
+
+			<section class="container pageBlock card bulkSection" aria-labelledby="bulkTitle">
+				<h2 id="bulkTitle" class="sectionTitle">Bulk (CSV)</h2>
+				<p class="muted">
+					Use one row per candidate. Column headers should match the form field names (download the sample).
+					Unknown columns are ignored. You can rename columns in code later via
+					<code>js/bulk/csvRowToFormData.js</code> → <code>CSV_COLUMN_ALIASES</code>.
+				</p>
+				<div class="bulkToolbar">
+					<button id="bulkSampleBtn" class="btn btn-secondary" type="button">
+						Download sample CSV
+					</button>
+					<label class="field">
+						<span class="label">CSV file</span>
+						<input id="bulkFile" class="input inputFile" type="file" accept=".csv,text/csv" />
+					</label>
+					<button id="bulkZipBtn" class="btn" type="button" disabled>Generate ZIP of PDFs</button>
+					<a id="bulkZipLink" class="btn btn-secondary is-hidden" download="form4-bulk.zip">Download ZIP</a>
+				</div>
+				<p id="bulkStatus" class="status" aria-live="polite"></p>
+			</section>
+
+			<section id="embedSection" class="container pageBlock card embedSection" aria-labelledby="embedTitle">
+				<h2 id="embedTitle" class="sectionTitle">Embed on your site</h2>
+				<p class="muted">
+					Paste the HTML below into your page where you want the tool to appear. The snippet loads this app
+					from its own URL and adds <code>?embed=1</code> for a slightly denser layout inside the frame.
+				</p>
+				<ul class="embedHostTips">
+					<li>
+						<strong>HTTPS:</strong> use your deployed <code>https://…</code> URL (not <code>file://</code>).
+						Browsers need a normal origin to load the PDF template and scripts.
+					</li>
+					<li>
+						<strong>Width:</strong> keep <code>width="100%"</code> so the iframe matches your column; avoid
+						very narrow sidebars (under ~600px) unless you are fine with stacked fields.
+					</li>
+					<li>
+						<strong>Height:</strong> start around <code>1200</code>–<code>1400</code> pixels. If the inner
+						page scrolls too much, increase height; if the iframe feels too tall, decrease it. Bulk CSV ZIP
+						needs enough height to reach the controls comfortably.
+					</li>
+					<li>
+						<strong>Look:</strong> the iframe has <code>border:0</code> so it does not show a double box;
+						match your page background outside the frame if you want it to blend in.
+					</li>
+					<li>
+						<strong>Blocked embeds:</strong> if nothing appears, the parent site may forbid iframes
+						(security headers). That has to be fixed on the host; this tool cannot override it.
+					</li>
+				</ul>
+				<div class="bulkToolbar">
+					<button id="embedCopyBtn" class="btn btn-secondary" type="button">Copy embed code</button>
+					<p id="embedCopyStatus" class="status embedCopyStatus" aria-live="polite"></p>
+				</div>
+				<pre id="embedCode" class="embedCode" tabindex="0"></pre>
+			</section>
 		</main>
 
-		<footer class="container footer">
+		<footer class="container footer siteFooter">
 			<p class="muted">Runs fully in your browser. No data is uploaded.</p>
 		</footer>
 
 		<script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+		<script src="https://unpkg.com/jszip@3.10.1/dist/jszip.min.js"></script>
 		<script type="module" src="./js/app.js"></script>
 	</body>
 </html>
